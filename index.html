@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./assets/icons8-anime-100.png" />
+    <title>Anime page</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">
+          <img src="./assets/icons8-anime-100.png" alt="logo" />
+        </div>
+        <div class="links">
+          <ul class="nav__link--list">
+            <li class="nav__link">
+              <a href="#">Home</a>
+            </li>
+            <li class="nav__link">
+              <a href="#">Anime</a>
+            </li>
+            <li class="nav__link">
+              <a href="#">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+     <main id="anime__main">
+    <section>
+      <div class="container">
+        <div class="row">
+          <div class="anime__header">
+          <h2 class="section__title books__header--title">
+            <span class="black">Anime</span>
+          </h2>
+          <select id="filter" onchange="filterAnime(event)"> <!--to call the event with js so you can filter by dropdown      -->
+            <option value="" disabled selected>Sort</option>
+            <option value="A_TO_Z">Title, A to Z</option>
+            <option value="Z_TO_A">Title, Z to A</option>
+            <option value="RATING">Rating</option>
+          </select>
+          </div>
+          <div class="anime">
+            
+        </div>
+      </div>
+    </section>
+  </main>
+  </body>
+</html>
