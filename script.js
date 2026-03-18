@@ -3,6 +3,11 @@
 let animes = [];
 
 const animeContainer = document.querySelector(".anime");
+const searchInput = document.getElementById("search");
+
+searchInput.addEventListener("change", (event) => {
+  fetchAnime(event.target.value);
+});
 
 function filterAnime(event) {
   const filter = event.target.value;
@@ -21,13 +26,13 @@ function filterAnime(event) {
 function renderAnimes() {
   const animeHtml = animes
     .map((anime) => {
-      return `<div class="anime__card">
+      return `<a href="${anime.url}" class="anime__card" target="_blank">
             <figure class="anime__img--wrapper">
               <img class="anime__img" src="${anime.images.jpg.image_url}" alt="${anime.title}">
             </figure>
             <div class="anime__title">${anime.title}</div>
             <div class="anime__ratings">Score: ${anime.score}</div>
-          </div>`;
+          </a>`;
     })
     .join("");
 
@@ -35,11 +40,26 @@ function renderAnimes() {
 }
 
 fetchAnime();
-async function fetchAnime() {
+async function fetchAnime(query) {
   try {
-    animeContainer.innerHTML = "<h2>Loading...</h2>";
+    animeContainer.innerHTML = new Array(9)
+      .fill(0)
+      .map(() => {
+        return `<div class="anime__card">
+            <figure class="anime__img--wrapper">
+              <div class="anime__img skeleton"></div>
+            </figure>
+            <div class="anime__title skeleton skeleton-text"></div>
+            <div class="anime__ratings skeleton skeleton-text"></div>
+          </div>`;
+      })
+      .join("");
 
-    const response = await fetch("https://api.jikan.moe/v4/top/anime");
+    const url = query
+      ? `https://api.jikan.moe/v4/anime?q=${query}`
+      : "https://api.jikan.moe/v4/anime";
+
+    const response = await fetch(url);
     const data = await response.json();
     animes = data.data;
     renderAnimes();

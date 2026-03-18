@@ -6,6 +6,7 @@
     <link rel="icon" href="./assets/icons8-anime-100.png" />
     <title>Anime page</title>
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script src="./script.js" defer></script>
   </head>
   <body>
@@ -23,7 +24,7 @@
               <a href="#">Anime</a>
             </li>
             <li class="nav__link">
-              <a href="#">Contact</a>
+              <a href="mailto:prwscodingwsc@gmail.com">Contact</a>
             </li>
           </ul>
         </div>
@@ -37,6 +38,10 @@
           <h2 class="section__title books__header--title">
             <span class="black">Anime</span>
           </h2>
+          <div class="input__wrapper">
+            <input type="text" id="search" placeholder="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
           <select id="filter" onchange="filterAnime(event)"> <!--to call the event with js so you can filter by dropdown      -->
             <option value="" disabled selected>Sort</option>
             <option value="A_TO_Z">Title, A to Z</option>
