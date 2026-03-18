@@ -12,7 +12,6 @@ function filterAnime(event) {
   } else if (filter === "Z_TO_A") {
     animes.sort((a, b) => b.title.localeCompare(a.title));
   } else if (filter === "RATING") {
-    // Sorts by score, highest to lowest
     animes.sort((a, b) => b.score - a.score);
   }
 
